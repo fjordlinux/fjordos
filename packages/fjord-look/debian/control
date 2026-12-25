@@ -18,10 +18,13 @@ Depends: ${misc:Depends},
  gnome-shell (>= 48),
  gnome-shell (<< 49~),
  gnome-shell-extension-arc-menu,
+ gnome-shell-extension-blur-my-shell,
+ papirus-icon-theme,
  tzdata
 Description: FjordOS look and feel
  Default settings and artwork for the FjordOS desktop: accent color, fonts,
- window buttons, keyboard shortcuts, wallpaper and the app list on Super.
+ icons, window buttons, blur, keyboard shortcuts, wallpaper and the app list on
+ Super.
  .
  Includes the Fjord Look extension for GNOME Shell, which switches between
  light and dark at sunrise and sunset, moves the wallpaper along with the day,

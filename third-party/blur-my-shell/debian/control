@@ -1,0 +1,16 @@
+Source: gnome-shell-extension-blur-my-shell
+Section: gnome
+Priority: optional
+Maintainer: FjordOS <packages@fjord.systems>
+Build-Depends: debhelper-compat (= 13), gettext, libglib2.0-dev-bin
+Standards-Version: 4.7.2
+Homepage: https://github.com/aunetx/blur-my-shell
+
+Package: gnome-shell-extension-blur-my-shell
+Architecture: all
+Depends: ${misc:Depends}, gnome-shell (>= 46)
+Description: blur for GNOME Shell
+ Blurs what is behind GNOME Shell's menus, notifications, dialogs and overview,
+ and behind chosen app windows.
+ .
+ This is upstream's release, built for FjordOS.

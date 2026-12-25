@@ -12,6 +12,7 @@ A Debian-based desktop system. First release: Fjord27 "Lysefjord".
 - `third-party/`: apps that Debian doesn't have
   - `packages.list`: shipped exactly as their makers built them
   - `ghostty/`: Ghostty's release, built by us
+  - `blur-my-shell/`: the blur behind menus, notifications and the terminal, built by us
 - `image/`: the live-build configuration for the ISO
 - `scripts/`: build tooling
 
@@ -24,9 +25,10 @@ On the Debian build machine (needs `live-build`, `debhelper`, `build-essential`,
 
     scripts/build.sh            # packages and ISO, into ~/fjord-build
     scripts/build.sh packages   # packages only
-    scripts/build.sh ghostty    # Ghostty only; its last build is reused until third-party/ghostty changes
+    scripts/build.sh blur-my-shell
+    scripts/build.sh ghostty    # one of ours only; the last build is reused until its folder in third-party/ changes
 
-Ghostty's build also needs what `third-party/ghostty/debian/control` lists.
+These builds also need what `third-party/*/debian/control` list.
 
 From another computer, sync the source over and build there:
 
