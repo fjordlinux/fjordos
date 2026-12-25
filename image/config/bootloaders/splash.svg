@@ -1,6 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
-  <!-- Placeholder boot menu background. -->
-  <rect width="640" height="480" fill="#12242f"/>
-  <path d="M0 230 110 120l70 60 90-110 80 100 70-50 100 90 60-40 60 60v250H0z" fill="#1b3a4b"/>
-  <text x="320" y="190" text-anchor="middle" font-family="sans-serif" font-size="40" fill="#e8f1f5">FjordOS</text>
+<!-- Boot menu background, in the colors of the boot splash. The menu starts at 52%. -->
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2a52"/><stop offset="1" stop-color="#03101f"/></linearGradient></defs>
+<rect width="640" height="480" fill="url(#bg)"/>
+<svg x="270" y="104" width="100" height="100" viewBox="94 144 1054 1054"><defs>
+<clipPath id="c"><circle cx="621" cy="671" r="527"/></clipPath>
+<linearGradient id="r" x1="620" y1="270" x2="1060" y2="960" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0b4fb0"/><stop offset=".45" stop-color="#075bc9"/><stop offset="1" stop-color="#022a80"/></linearGradient>
+<linearGradient id="t" x1="700" y1="290" x2="760" y2="470" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2a93ff"/><stop offset="1" stop-color="#0a62d2" stop-opacity="0"/></linearGradient>
+<linearGradient id="l" x1="200" y1="340" x2="420" y2="1080" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#06308a"/><stop offset="1" stop-color="#020f45"/></linearGradient>
+<linearGradient id="f" x1="420" y1="455" x2="560" y2="640" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9cc8f2"/><stop offset="1" stop-color="#6faee6"/></linearGradient>
+<linearGradient id="m" x1="600" y1="540" x2="960" y2="1000" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4bb5f7"/><stop offset="1" stop-color="#1460b0"/></linearGradient>
+<linearGradient id="w" x1="620" y1="690" x2="620" y2="1198" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#93ebdc"/><stop offset=".5" stop-color="#aef9ec"/><stop offset="1" stop-color="#c4fbf3"/></linearGradient></defs>
+<g clip-path="url(#c)">
+<path fill="url(#f)" d="M280 470L318 489C365 472 398 456 440 462C500 470 540 515 590 521C650 517 670 535 720 548L620 660L380 660L280 470Z"/>
+<path fill="url(#m)" d="M440 652C510 612 530 595 580 585C650 578 680 560 712 545C735 535 750 528 775 524L1100 900L1200 1100L900 1100L600 860L500 780Z"/>
+<path fill="#1b79b4" d="M515 697C570 700 652 705 652 735C652 755 610 760 560 774Z"/>
+<path fill="url(#r)" d="M986 268L565 338C538 343 538 365 565 376C610 398 690 400 725 440C750 470 752 500 765 540C790 620 800 670 850 735C920 820 1000 860 1058 946L1300 946L1300 268Z"/>
+<path fill="url(#t)" d="M986 268L565 338C540 343 540 363 562 365L840 386C890 392 910 415 925 460L1200 460L1200 268Z"/>
+<path fill="url(#w)" d="M505 685C600 682 745 690 745 737C745 780 598 785 598 825C598 880 760 880 850 910C930 938 965 975 1003 1021L1100 1130L1100 1300L290 1300L290 1080C380 1015 500 1010 500 940C500 900 415 890 415 850C415 800 500 785 562 772C610 760 652 755 652 735C652 705 570 700 515 699Z"/>
+<path fill="#4a86e0" d="M208 338C262 378 290 420 320 487C335 570 400 590 460 640C490 665 505 680 530 712L380 640L280 470Z"/>
+<path fill="url(#l)" d="M208 338C250 370 285 410 295 470C305 540 330 580 380 610C460 655 520 690 572 770C500 785 425 800 425 850C425 890 513 900 513 940C513 1010 380 1020 300 1083L0 1083L0 338Z"/>
+</g></svg>
 </svg>

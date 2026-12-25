@@ -6,7 +6,8 @@ A Debian-based desktop system. First release: Fjord27 "Lysefjord".
 - `packages/`: the `fjord-*` packages that make Debian into FjordOS
   - `fjord-release`: the system's identity (`os-release`, login banners)
   - `fjord-desktop`: the desktop, its default apps and settings
-  - `fjord-look`: the look and feel: colors, fonts, wallpaper, shortcuts, light/dark, top bar and lock screen
+  - `fjord-look`: the look and feel: colors, fonts, wallpaper, shortcuts, light/dark, top bar, lock and login screen
+  - `fjord-branding`: logos and the boot splash, in place of Debian's `desktop-base`
   - `fjord-installer`: the graphical installer's configuration (live ISO only)
 - `image/`: the live-build configuration for the ISO
 - `scripts/`: build tooling
@@ -16,7 +17,7 @@ systems receive them as updates.
 
 ## Building
 
-On the Debian build machine (needs `live-build`, `debhelper`, `build-essential`, `dconf-cli`, `libglib2.0-bin`):
+On the Debian build machine (needs `live-build`, `debhelper`, `build-essential`, `dconf-cli`, `libglib2.0-bin`, `librsvg2-bin`, `python3-pil`, `plymouth-themes`):
 
     scripts/build.sh            # packages and ISO, into ~/fjord-build
     scripts/build.sh packages   # packages only
@@ -24,5 +25,3 @@ On the Debian build machine (needs `live-build`, `debhelper`, `build-essential`,
 From another computer, sync the source over and build there:
 
     scripts/remote-build.sh fjord@BUILD-MACHINE
-
-Logo, colors and boot splash are placeholders for now.

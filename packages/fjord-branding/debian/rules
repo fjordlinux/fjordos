@@ -1,6 +1,7 @@
 #!/usr/bin/make -f
 # The names and sizes are the ones GDM and other Debian packages look for.
 logos = debian/fjord-branding/usr/share/images/vendor-logos
+splash = debian/fjord-branding/usr/share/plymouth/themes/fjord
 
 %:
 	dh $@
@@ -14,3 +15,9 @@ execute_after_dh_install:
 		rsvg-convert -h $$h logo-text.svg -o $(logos)/logo-text-$$h.png && \
 		cp $(logos)/logo-text-$$h.png $(logos)/logo-text-version-$$h.png || exit 1; \
 	done
+	mkdir -p $(splash)
+	cp plymouth/fjord.plymouth $(splash)/
+	# Keyboard pictures for the password screen
+	cd /usr/share/plymouth/themes/spinner && cp capslock.png keyboard.png keymap-render.png $(CURDIR)/$(splash)/
+	python3 plymouth/make.py $(splash)
+	rsvg-convert -h 160 logo.svg -o $(splash)/watermark.png

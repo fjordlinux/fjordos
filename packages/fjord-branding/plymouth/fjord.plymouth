@@ -1,0 +1,62 @@
+[Plymouth Theme]
+Name=Fjord
+Description=The FjordOS boot splash
+ModuleName=two-step
+
+[two-step]
+Font=Inter 12
+TitleFont=Inter 20
+ImageDir=/usr/share/plymouth/themes/fjord
+# The emblem, with the ferry's light or the password field below it
+WatermarkHorizontalAlignment=.5
+WatermarkVerticalAlignment=.38
+HorizontalAlignment=.5
+VerticalAlignment=.62
+DialogHorizontalAlignment=.5
+DialogVerticalAlignment=.62
+TitleHorizontalAlignment=.5
+TitleVerticalAlignment=.56
+Transition=none
+TransitionDuration=0.0
+BackgroundStartColor=0x0d2a52
+BackgroundEndColor=0x03101f
+ProgressBarBackgroundColor=0x2b4567
+ProgressBarForegroundColor=0xaef9ec
+MessageBelowAnimation=true
+
+[boot-up]
+UseEndAnimation=false
+
+[shutdown]
+UseEndAnimation=false
+
+[reboot]
+UseEndAnimation=false
+
+[updates]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Installing Updates...
+SubTitle=Do not turn off your computer
+
+[system-upgrade]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Upgrading System...
+SubTitle=Do not turn off your computer
+
+[firmware-upgrade]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Upgrading Firmware...
+SubTitle=Do not turn off your computer
+
+[system-reset]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Resetting System...
+SubTitle=Do not turn off your computer

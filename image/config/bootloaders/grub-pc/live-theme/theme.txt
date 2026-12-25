@@ -1,4 +1,5 @@
 desktop-image: "../splash.png"
+desktop-image-scale-method: "crop"
 title-color: "#ffffff"
 title-font: "Unifont Regular 16"
 title-text: ""
