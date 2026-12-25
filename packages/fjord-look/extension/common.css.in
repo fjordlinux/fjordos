@@ -53,9 +53,26 @@
   border-radius: 16px;
 }
 
-/* Keep columns as wide as ArcMenu counts them, whatever GNOME's theme adds */
+/* Debian's ArcMenu package (65-2) lacks the extension's stylesheet.css, so the
+   parts that the app list needs are here. Without them, columns are wider than
+   ArcMenu counts and get cut off. */
 .arcmenu-menu .popup-menu-item.ArcMenuIconGrid {
+  text-align: center;
   padding: 5px;
   margin: 0;
+  spacing: 0;
   border-width: 0;
+  border-radius: 8px;
+}
+.arcmenu-menu .arcmenu-menu-item {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.arcmenu-menu .arcmenu-search-top {
+  margin: 0 0 6px 0;
+}
+.arcmenu-tooltip {
+  max-width: 400px;
+  min-height: 0;
+  padding: 4px 10px;
 }
