@@ -52,3 +52,10 @@
 .arcmenu-menu .popup-menu-content {
   border-radius: 16px;
 }
+
+/* Keep columns as wide as ArcMenu counts them, whatever GNOME's theme adds */
+.arcmenu-menu .popup-menu-item.ArcMenuIconGrid {
+  padding: 5px;
+  margin: 0;
+  border-width: 0;
+}
