@@ -31,3 +31,14 @@ Ghostty's build also needs what `third-party/ghostty/debian/control` lists.
 From another computer, sync the source over and build there:
 
     scripts/remote-build.sh fjord@BUILD-MACHINE
+
+## License
+
+FjordOS's own code, settings and artwork are under the GNU General Public
+License, version 3; see `LICENSE`. These parts keep their own licenses:
+
+- Schibsted Grotesk, in `packages/fjord-look/font/`: SIL Open Font License 1.1, see `OFL.txt` there
+- Ghostty and our patches for it, in `third-party/ghostty/`: MIT, see `debian/copyright` there
+- The apps in `third-party/packages.list` (WordCraft, GridCraft, DeckCraft, PdfCraft and MailCraft) are downloaded during the build and aren't part of this repository: Apache License 2.0
+
+The Debian packages and Flathub apps in the ISO come under their own licenses too.
