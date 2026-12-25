@@ -18,7 +18,7 @@ export default class FjordLook extends Extension {
         }
         const settings = this.getSettings();
         this._parts = [
-            new StartOnDesktop(),
+            new StartOnDesktop(settings),
             new Daylight(settings),
             new ClearPanel(settings),
             new LockScreen(),

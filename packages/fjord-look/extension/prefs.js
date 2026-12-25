@@ -5,6 +5,7 @@ import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/ex
 
 const SWITCHES = [
     ['follow-sun', 'Follow the Sun', 'Light at sunrise, dark at sunset, for the city of your time zone'],
+    ['start-on-desktop', 'Start on the Desktop', 'Instead of the overview, after login'],
     ['clear-panel', 'Clear Top Bar', 'Solid while a window touches it'],
 ];
 

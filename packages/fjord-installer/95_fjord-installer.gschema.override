@@ -7,3 +7,7 @@ disable-lock-screen=true
 
 [org.gnome.desktop.session]
 idle-delay=0
+
+# Start in the overview, where the dock shows the installer.
+[org.gnome.shell.extensions.fjord-look]
+start-on-desktop=false

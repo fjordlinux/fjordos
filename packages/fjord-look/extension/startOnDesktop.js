@@ -3,9 +3,10 @@
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 export class StartOnDesktop {
-    constructor() {
+    constructor(settings) {
         // Only while GNOME Shell starts, not when the extension is turned on later.
-        if (!Main.layoutManager._startingUp || !Main.sessionMode.hasOverview)
+        if (!settings.get_boolean('start-on-desktop') ||
+                !Main.layoutManager._startingUp || !Main.sessionMode.hasOverview)
             return;
         // GNOME Shell reads this once to choose what to start with.
         Main.sessionMode.hasOverview = false;
