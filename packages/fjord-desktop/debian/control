@@ -88,6 +88,8 @@ Recommends:
  vlc,
 # Stand-in until Ghostty is packaged
  ptyxis
+# So that nothing pulls in a second terminal. Ghostty's package takes this over.
+Provides: x-terminal-emulator
 Description: FjordOS desktop
  Pulls in the FjordOS desktop, its default apps and settings.
  .
