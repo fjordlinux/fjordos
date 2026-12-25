@@ -5,6 +5,7 @@ import {ClearPanel} from './clearPanel.js';
 import {Daylight} from './daylight.js';
 import {LockScreen} from './lockScreen.js';
 import {LoginScreen} from './loginScreen.js';
+import {StartOnDesktop} from './startOnDesktop.js';
 
 // Also runs on the lock screen ("unlock-dialog" in metadata.json): it styles
 // that screen, and sunrise or sunset may come while the computer is locked.
@@ -17,6 +18,7 @@ export default class FjordLook extends Extension {
         }
         const settings = this.getSettings();
         this._parts = [
+            new StartOnDesktop(),
             new Daylight(settings),
             new ClearPanel(settings),
             new LockScreen(),
