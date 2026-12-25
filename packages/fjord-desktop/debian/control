@@ -65,6 +65,7 @@ Recommends:
  baobab,
  chromium,
  deja-dup,
+ fastfetch,
  flatpak,
  gnome-calculator,
  gnome-calendar,

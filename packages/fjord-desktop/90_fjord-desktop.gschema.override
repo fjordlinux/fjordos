@@ -2,3 +2,8 @@
 # Intentionally small until the look and feel is decided.
 [org.gnome.desktop.interface]
 clock-show-weekday=true
+
+# Wide and high enough for fastfetch with the Fjord logo
+[org.gnome.Ptyxis]
+default-columns=110
+default-rows=30

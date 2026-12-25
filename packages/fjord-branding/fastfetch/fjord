@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+d=$(CDPATH='' cd "$(dirname "$0")" && pwd)
+mode=auto
+case ${1:-} in --mono|--ansi|--rgb) mode=$1; shift;; esac
+if [ "$mode" = auto ]; then
+ case ${COLORTERM:-} in truecolor|24bit) mode=--rgb;; *) mode=--ansi;; esac
+ if [ -n "${NO_COLOR:-}" ] || [ "${TERM:-}" = dumb ]; then mode=--mono; fi
+fi
+if ! command -v fastfetch >/dev/null; then cat "$d/mono.txt";exit;fi
+case $mode in
+--mono) exec fastfetch --logo-type file-raw --logo "$d/mono.txt" "$@";;
+--rgb) exec fastfetch --logo-type file-raw --logo "$d/fjord.ansi" "$@";;
+--ansi) exec fastfetch --logo-type file --logo "$d/fjord.txt" --logo-color-1 blue --logo-color-2 light_blue --logo-color-3 white --logo-color-4 light_cyan --logo-color-5 cyan "$@";;
+esac

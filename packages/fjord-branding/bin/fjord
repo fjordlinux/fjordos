@@ -1,0 +1,4 @@
+#!/bin/sh
+# System information next to the Fjord logo. The script finds its logo files
+# next to itself, so it is called where it is installed.
+exec /usr/share/fjord/fastfetch/fjord "$@"

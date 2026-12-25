@@ -1,0 +1,6 @@
+fastfetch/config.jsonc etc/xdg/fastfetch
+fastfetch/fjord usr/share/fjord/fastfetch
+fastfetch/fjord.ansi usr/share/fjord/fastfetch
+fastfetch/fjord.txt usr/share/fjord/fastfetch
+fastfetch/mono.txt usr/share/fjord/fastfetch
+bin/fjord usr/bin
