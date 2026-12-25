@@ -26,6 +26,8 @@ MessageBelowAnimation=true
 
 [boot-up]
 UseEndAnimation=false
+# Technical messages, such as cryptsetup's. Esc still shows everything.
+SuppressMessages=true
 
 [shutdown]
 UseEndAnimation=false

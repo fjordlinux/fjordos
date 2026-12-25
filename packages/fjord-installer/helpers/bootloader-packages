@@ -7,7 +7,12 @@ export DEBIAN_FRONTEND=noninteractive
 
 case "$(findmnt -nro SOURCE "$root")" in
     /dev/mapper/luks*)
-        # The initramfs will hold a key file: keep it private.
+        # Without a key file, ask for the password, once for root and swap.
+        if [ ! -e "$root/crypto_keyfile.bin" ]; then
+            sed -i -E 's|^(luks-\S+\s+UUID=\S+)\s.*|\1 fjord-disk luks,discard,initramfs,keyscript=/usr/lib/fjord/fjord-disk-password|' \
+                "$root/etc/crypttab"
+        fi
+        # With an encrypted /boot, the initramfs holds a key file: keep it private.
         echo "UMASK=0077" > "$root/etc/initramfs-tools/conf.d/initramfs-permissions"
         chroot "$root" apt-get install -y cryptsetup-initramfs cryptsetup keyutils
         ;;

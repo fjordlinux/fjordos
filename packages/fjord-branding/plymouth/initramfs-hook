@@ -1,0 +1,12 @@
+#!/bin/sh
+# The boot splash runs before the disk is there: give it Fjord's font.
+set -e
+case "$1" in
+    prereqs) echo plymouth; exit 0 ;;
+esac
+. /usr/share/initramfs-tools/hook-functions
+
+font=/usr/share/fonts/opentype/inter/Inter-Regular.otf
+[ -d "$DESTDIR/usr/share/plymouth/themes/fjord" ] && [ -e "$font" ] || exit 0
+[ -e "$DESTDIR$font" ] || copy_file font "$font"
+fc-cache -s -y "$DESTDIR" >/dev/null 2>&1 || true

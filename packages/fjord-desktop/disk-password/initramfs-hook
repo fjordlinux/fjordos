@@ -1,0 +1,11 @@
+#!/bin/sh
+# Adds what fjord-disk-password needs, if /etc/crypttab uses it.
+set -e
+case "$1" in
+    prereqs) echo cryptroot; exit 0 ;;
+esac
+. /usr/share/initramfs-tools/hook-functions
+
+[ -x "$DESTDIR/usr/lib/fjord/fjord-disk-password" ] || exit 0
+copy_exec /lib/cryptsetup/askpass
+copy_exec /bin/keyctl

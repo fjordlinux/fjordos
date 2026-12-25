@@ -21,3 +21,4 @@ execute_after_dh_install:
 	cd /usr/share/plymouth/themes/spinner && cp capslock.png keyboard.png keymap-render.png $(CURDIR)/$(splash)/
 	python3 plymouth/make.py $(splash)
 	rsvg-convert -h 160 logo.svg -o $(splash)/watermark.png
+	install -D -m 0755 plymouth/initramfs-hook debian/fjord-branding/usr/share/initramfs-tools/hooks/fjord-splash

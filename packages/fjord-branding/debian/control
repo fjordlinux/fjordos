@@ -8,7 +8,7 @@ Homepage: https://fjord.systems
 
 Package: fjord-branding
 Architecture: all
-Depends: ${misc:Depends}, plymouth, plymouth-label, plymouth-themes
+Depends: ${misc:Depends}, fontconfig, fonts-inter, plymouth, plymouth-label, plymouth-themes
 Provides: desktop-base
 Conflicts: desktop-base
 Replaces: desktop-base
