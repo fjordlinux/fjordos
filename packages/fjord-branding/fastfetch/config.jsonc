@@ -15,7 +15,8 @@
     "padding": { "right": 3 }
   },
   "display": {
-    "separator": "  ",
+    "separator": "",
+    "key": { "width": 10 },
     "color": { "keys": "38;2;112;178;237", "title": "38;2;83;124;217" }
   },
   // Short lines, because the logo is 57 columns wide

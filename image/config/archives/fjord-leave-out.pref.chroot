@@ -1,5 +1,5 @@
 Explanation: Apps that Fjord leaves out, but other packages recommend.
 Explanation: Only applies while the image is built.
-Package: yelp gnome-user-docs gnome-terminal gnome-console gnome-system-monitor gnome-logs gnome-connections gnome-tour evince totem firefox-esr nm-connection-editor zutty xterm systemsettings
+Package: yelp gnome-user-docs gnome-terminal gnome-console gnome-system-monitor gnome-logs gnome-connections gnome-tour evince totem firefox-esr nm-connection-editor zutty xterm systemsettings im-config malcontent-gui
 Pin: release *
 Pin-Priority: -1
