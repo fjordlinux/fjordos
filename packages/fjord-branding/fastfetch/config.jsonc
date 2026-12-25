@@ -4,20 +4,20 @@
   "logo": {
     "type": "file",
     "source": "/usr/share/fjord/fastfetch/fjord.txt",
-    // The colors of fjord.ansi
+    // The colors of fjord.ansi, readable on light and dark backgrounds
     "color": {
       "1": "38;2;83;124;217",
-      "2": "38;2;112;178;237",
-      "3": "38;2;165;207;241",
-      "4": "38;2;198;247;238",
-      "5": "38;2;162;241;228"
+      "2": "38;2;47;135;208",
+      "3": "38;2;74;146;186",
+      "4": "38;2;31;160;143",
+      "5": "38;2;15;145;131"
     },
     "padding": { "right": 3 }
   },
   "display": {
     "separator": "",
     "key": { "width": 10 },
-    "color": { "keys": "38;2;112;178;237", "title": "38;2;83;124;217" }
+    "color": { "keys": "38;2;47;135;208", "title": "38;2;83;124;217" }
   },
   // Short lines, because the logo is 57 columns wide
   "modules": [
