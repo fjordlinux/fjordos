@@ -25,4 +25,4 @@ Description: FjordOS look and feel
  .
  Includes the Fjord Look extension for GNOME Shell, which switches between
  light and dark at sunrise and sunset, moves the wallpaper along with the day,
- and styles the top bar and the lock screen.
+ and styles the top bar, the lock screen and the login screen.

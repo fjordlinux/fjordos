@@ -76,3 +76,19 @@
   min-height: 0;
   padding: 4px 10px;
 }
+
+/* Login screen: let the wallpaper through, like the lock screen */
+.login-dialog .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item,
+.login-dialog .login-dialog-not-listed-button {
+  background-color: rgba(8, 24, 40, 0.55);
+}
+.login-dialog .login-dialog-prompt-entry,
+.login-dialog .cancel-button {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+.login-dialog .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:hover,
+.login-dialog .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:focus,
+.login-dialog .login-dialog-not-listed-button:hover,
+.login-dialog .login-dialog-not-listed-button:focus {
+  background-color: rgba(8, 24, 40, 0.8);
+}
