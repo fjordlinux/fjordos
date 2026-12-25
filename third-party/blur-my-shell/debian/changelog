@@ -1,0 +1,5 @@
+gnome-shell-extension-blur-my-shell (81~fjord1) unstable; urgency=medium
+
+  * Package Blur my Shell for FjordOS.
+
+ -- FjordOS <packages@fjord.systems>  Fri, 25 Dec 2026 21:40:00 +0100

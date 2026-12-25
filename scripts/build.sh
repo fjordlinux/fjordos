@@ -1,6 +1,6 @@
 #!/bin/bash
 # Build the fjord-* packages and the ISO. Runs on the Debian build machine.
-# Usage: build.sh [packages|ghostty|iso|resume|all]
+# Usage: build.sh [packages|ghostty|blur-my-shell|iso|resume|all]
 set -euo pipefail
 
 src=$(cd "$(dirname "$0")/.." && pwd)
@@ -54,17 +54,17 @@ fetch_third_party() {
     done < "$src/third-party/packages.list"
 }
 
-# Build Ghostty, or take the last build if its recipe hasn't changed since.
-build_ghostty() {
-    local sum
-    sum=$(cd "$src/third-party/ghostty" && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum)
-    if ! ls "$work"/ghostty/ghostty_*.deb >/dev/null 2>&1 ||
-            [ "$(cat "$work/ghostty/recipe" 2>/dev/null)" != "$sum" ]; then
-        rm -f "$work/ghostty/recipe"
-        "$src/third-party/ghostty/build.sh" "$work/ghostty"
-        echo "$sum" > "$work/ghostty/recipe"
+# Build third-party/$1, or take the last build if its recipe hasn't changed since.
+build_third_party() {
+    local name=$1 sum
+    sum=$(cd "$src/third-party/$name" && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum)
+    if ! ls "$work/$name"/*.deb >/dev/null 2>&1 ||
+            [ "$(cat "$work/$name/recipe" 2>/dev/null)" != "$sum" ]; then
+        rm -f "$work/$name/recipe"
+        "$src/third-party/$name/build.sh" "$work/$name"
+        echo "$sum" > "$work/$name/recipe"
     fi
-    cp "$work"/ghostty/ghostty_*.deb "$1/"
+    cp "$work/$name"/*.deb "$2/"
 }
 
 build_iso() {
@@ -77,7 +77,8 @@ build_iso() {
     mkdir -p config/packages.chroot
     cp "$work"/packages/*.deb config/packages.chroot/
     fetch_third_party config/packages.chroot
-    build_ghostty config/packages.chroot
+    build_third_party ghostty config/packages.chroot
+    build_third_party blur-my-shell config/packages.chroot
     lb config
     run_build
 }
@@ -101,9 +102,9 @@ run_build() {
 
 case $what in
     packages) build_packages ;;
-    ghostty) build_ghostty "$work" ;;
+    ghostty|blur-my-shell) build_third_party "$what" "$work" ;;
     iso) build_iso ;;
     resume) resume_iso ;;
     all) build_packages; build_iso ;;
-    *) echo "Usage: $0 [packages|ghostty|iso|resume|all]" >&2; exit 2 ;;
+    *) echo "Usage: $0 [packages|ghostty|blur-my-shell|iso|resume|all]" >&2; exit 2 ;;
 esac

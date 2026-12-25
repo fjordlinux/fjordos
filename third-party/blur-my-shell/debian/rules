@@ -1,0 +1,8 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_auto_install:
+	$(MAKE) install DESTDIR=$(CURDIR)/debian/gnome-shell-extension-blur-my-shell PREFIX=/usr
+	# The license is in debian/copyright
+	rm debian/gnome-shell-extension-blur-my-shell/usr/share/gnome-shell/extensions/*/LICENSE
