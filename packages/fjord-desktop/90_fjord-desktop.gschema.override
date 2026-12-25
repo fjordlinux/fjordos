@@ -1,0 +1,4 @@
+# FjordOS desktop defaults. Users can change all of these.
+# Intentionally small until the look and feel is decided.
+[org.gnome.desktop.interface]
+clock-show-weekday=true

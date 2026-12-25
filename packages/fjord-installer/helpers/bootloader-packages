@@ -1,0 +1,24 @@
+#!/bin/sh
+# Install the boot loader that fits this computer, and disk encryption support
+# if the root file system needs it.
+set -e
+root=$1
+export DEBIAN_FRONTEND=noninteractive
+
+case "$(findmnt -nro SOURCE "$root")" in
+    /dev/mapper/luks*)
+        # The initramfs will hold a key file: keep it private.
+        echo "UMASK=0077" > "$root/etc/initramfs-tools/conf.d/initramfs-permissions"
+        chroot "$root" apt-get install -y cryptsetup-initramfs cryptsetup keyutils
+        ;;
+esac
+
+if [ -d /sys/firmware/efi/efivars ]; then
+    chroot "$root" apt-get install -y grub-efi-amd64 grub-efi-amd64-signed shim-signed
+else
+    chroot "$root" apt-get install -y grub-pc
+fi
+
+# Offer other installed systems in the boot menu.
+mkdir -p "$root/etc/default/grub.d"
+echo "GRUB_DISABLE_OS_PROBER=false" > "$root/etc/default/grub.d/os-prober.cfg"

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Install @DISTRO_NAME@
+Comment=Install @DISTRO_NAME@ on this computer
+Exec=fjord-installer
+Icon=fjord-installer
+Keywords=install;setup;calamares;
+Categories=System;
+StartupWMClass=calamares
+StartupNotify=true
+Terminal=false

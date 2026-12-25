@@ -1,0 +1,11 @@
+---
+efiBootLoader: "grub"
+grubInstall: "grub-install"
+grubMkconfig: "grub-mkconfig"
+grubCfg: "/boot/grub/grub.cfg"
+grubProbe: "grub-probe"
+efiBootMgr: "efibootmgr"
+# Must match what grub-install derives from NAME in os-release, or GRUB
+# package updates would install to a second directory.
+efiBootloaderId: "@DISTRO_ID@"
+installEFIFallback: true

@@ -1,0 +1,25 @@
+#!/bin/sh
+# Last step: drop what only the live system needs, and set up online sources.
+set -e
+root=$1
+export DEBIAN_FRONTEND=noninteractive
+
+chroot "$root" apt-get autoremove --purge -y
+
+umount "$root/run/live/medium"
+rm -f "$root/etc/apt/sources.list.d/fjord-media.list"
+rm -rf "$root"/var/lib/apt/lists/*
+
+cat > "$root/etc/apt/sources.list.d/debian.sources" <<EOF
+Types: deb
+URIs: @DEBIAN_MIRROR@
+Suites: @DEBIAN_CODENAME@ @DEBIAN_CODENAME@-updates
+Components: @DEBIAN_AREAS@
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+
+Types: deb
+URIs: @DEBIAN_SECURITY_MIRROR@
+Suites: @DEBIAN_CODENAME@-security
+Components: @DEBIAN_AREAS@
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+EOF

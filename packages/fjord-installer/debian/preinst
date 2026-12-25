@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+    # Hide Calamares' own launcher; fjord-installer has one.
+    dpkg-divert --quiet --package fjord-installer --add --rename \
+        --divert /usr/share/applications/calamares.desktop.orig \
+        /usr/share/applications/calamares.desktop
+fi
+#DEBHELPER#

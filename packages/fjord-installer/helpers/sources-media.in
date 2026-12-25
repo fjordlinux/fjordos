@@ -1,0 +1,13 @@
+#!/bin/sh
+# Let the new system install packages from the ISO, so that installing works
+# without a network connection. Undone by the cleanup step.
+set -e
+root=$1
+medium=/run/live/medium
+
+rm -f "$root"/etc/apt/sources.list "$root"/etc/apt/sources.list.d/*
+mkdir -p "$root$medium"
+mount --bind "$medium" "$root$medium"
+echo "deb [trusted=yes] file:$medium @DEBIAN_CODENAME@ main" \
+    > "$root/etc/apt/sources.list.d/fjord-media.list"
+chroot "$root" apt-get update

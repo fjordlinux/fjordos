@@ -1,0 +1,33 @@
+---
+componentName: fjord
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 860px,600px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+
+strings:
+    productName:         "@DISTRO_NAME@"
+    shortProductName:    "@DISTRO_NAME@"
+    version:             "@DISTRO_VERSION@"
+    shortVersion:        "@DISTRO_VERSION@"
+    versionedName:       "@DISTRO_NAME@ @DISTRO_VERSION@"
+    shortVersionedName:  "@DISTRO_NAME@ @DISTRO_VERSION@"
+    bootloaderEntryName: "@DISTRO_NAME@"
+    productUrl:          "@DISTRO_URL@"
+
+images:
+    productLogo:    "logo.svg"
+    productIcon:    "logo.svg"
+    productWelcome: "logo.svg"
+
+style:
+    SidebarBackground:        "#1b3a4b"
+    SidebarText:              "#ffffff"
+    SidebarTextCurrent:       "#ffffff"
+    SidebarBackgroundCurrent: "#2b6580"
+
+slideshow: "show.qml"
+slideshowAPI: 2

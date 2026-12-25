@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+if [ "$1" = remove ] || [ "$1" = abort-install ]; then
+    for f in /usr/lib/os-release /etc/issue /etc/issue.net; do
+        # Conffiles outlive "remove"; clear ours so the original can return.
+        rm -f "$f"
+        dpkg-divert --quiet --package fjord-release --remove --rename \
+            --divert "$f.debian" "$f"
+    done
+fi
+#DEBHELPER#

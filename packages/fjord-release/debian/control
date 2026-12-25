@@ -1,0 +1,16 @@
+Source: fjord-release
+Section: admin
+Priority: optional
+Maintainer: FjordOS <packages@fjord.systems>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Homepage: https://fjord.systems
+
+Package: fjord-release
+Architecture: all
+Depends: ${misc:Depends}
+Description: FjordOS system identity
+ Makes the system identify itself as FjordOS: os-release and login banners.
+ .
+ VERSION_CODENAME stays the Debian codename, because third-party install
+ instructions use it to pick an APT suite.

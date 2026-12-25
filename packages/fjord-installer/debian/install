@@ -1,0 +1,8 @@
+calamares/settings.conf etc/calamares
+calamares/modules/*.conf etc/calamares/modules
+calamares/branding/fjord etc/calamares/branding
+helpers/* usr/libexec/fjord-installer
+fjord-installer usr/bin
+fjord-installer.desktop usr/share/applications
+fjord-installer.svg usr/share/icons/hicolor/scalable/apps
+95_fjord-installer.gschema.override usr/share/glib-2.0/schemas

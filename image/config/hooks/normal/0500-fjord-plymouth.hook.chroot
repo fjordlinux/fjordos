@@ -1,0 +1,4 @@
+#!/bin/sh
+# Neutral boot splash until FjordOS has its own.
+set -e
+plymouth-set-default-theme spinner

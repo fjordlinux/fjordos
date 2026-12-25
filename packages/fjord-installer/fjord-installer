@@ -1,0 +1,13 @@
+#!/bin/sh
+# Start the installer from the live session.
+
+# live-build leaves an fstab behind that confuses partitioning.
+[ ! -e /etc/fstab ] || sudo mv /etc/fstab /etc/fstab.live
+
+xhost +si:localuser:root >/dev/null
+pkexec calamares
+status=$?
+xhost -si:localuser:root >/dev/null
+
+[ ! -e /etc/fstab.live ] || sudo mv /etc/fstab.live /etc/fstab
+exit $status

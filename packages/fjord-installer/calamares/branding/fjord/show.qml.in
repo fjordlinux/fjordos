@@ -1,0 +1,15 @@
+import QtQuick
+import calamares.slideshow 1.0
+
+Presentation {
+    Slide {
+        Text {
+            anchors.centerIn: parent
+            width: parent.width * 0.8
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.WordWrap
+            font.pixelSize: 18
+            text: "Installing @DISTRO_NAME@. This takes a few minutes."
+        }
+    }
+}
