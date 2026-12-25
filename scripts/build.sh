@@ -1,6 +1,6 @@
 #!/bin/bash
 # Build the fjord-* packages and the ISO. Runs on the Debian build machine.
-# Usage: build.sh [packages|iso|all]
+# Usage: build.sh [packages|iso|resume|all]
 set -euo pipefail
 
 src=$(cd "$(dirname "$0")/.." && pwd)
@@ -50,6 +50,19 @@ build_iso() {
     mkdir -p config/packages.chroot
     cp "$work"/packages/*.deb config/packages.chroot/
     lb config
+    run_build
+}
+
+# Carry on after a failed build: finished stages are kept. Only for changes
+# that affect stages which haven't run yet; anything else needs "iso".
+resume_iso() {
+    cd "$work/image"
+    rm -rf config/package-lists config/bootloaders
+    cp -r "$src/image/config/package-lists" "$src/image/config/bootloaders" config/
+    run_build
+}
+
+run_build() {
     sudo lb build 2>&1 | tee build.log
     mkdir -p "$work/out"
     mv -v ./*.iso "$work/out/"
@@ -60,6 +73,7 @@ build_iso() {
 case $what in
     packages) build_packages ;;
     iso) build_iso ;;
+    resume) resume_iso ;;
     all) build_packages; build_iso ;;
-    *) echo "Usage: $0 [packages|iso|all]" >&2; exit 2 ;;
+    *) echo "Usage: $0 [packages|iso|resume|all]" >&2; exit 2 ;;
 esac

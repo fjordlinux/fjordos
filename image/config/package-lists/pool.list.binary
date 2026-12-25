@@ -1,7 +1,0 @@
-# On the ISO but not installed in the live system: what the installer needs
-# to add, depending on the computer, without a network connection.
-cryptsetup-initramfs
-grub-efi-amd64
-grub-efi-amd64-signed
-grub-pc
-shim-signed

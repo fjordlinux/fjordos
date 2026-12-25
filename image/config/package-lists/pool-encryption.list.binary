@@ -1,0 +1,6 @@
+# On the ISO but not in the live system: the installer adds it when needed,
+# also without a network connection. One file per choice, since the two GRUB
+# variants conflict with each other.
+cryptsetup
+cryptsetup-initramfs
+keyutils
