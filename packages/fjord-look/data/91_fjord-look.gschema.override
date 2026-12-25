@@ -51,6 +51,8 @@ blur=false
 
 [org.gnome.shell.extensions.blur-my-shell.applications]
 blur=true
+# Otherwise the wallpaper shows through the terminal unblurred there
+blur-on-overview=true
 whitelist=['com.mitchellh.ghostty']
 # The terminal is see-through by itself, its text stays solid
 opacity=255
