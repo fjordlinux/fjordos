@@ -1,0 +1,6 @@
+
+@DISTRO_NAME@ is based on Debian GNU/Linux. Its programs are free software unless
+their license says otherwise; see /usr/share/doc/*/copyright for the terms.
+
+@DISTRO_NAME@ comes with ABSOLUTELY NO WARRANTY, to the extent permitted by
+applicable law.

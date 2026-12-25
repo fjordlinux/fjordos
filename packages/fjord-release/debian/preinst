@@ -2,7 +2,7 @@
 set -e
 if [ "$1" = install ] || [ "$1" = upgrade ]; then
     # Copy instead of --rename, so the files never go missing in between.
-    for f in /usr/lib/os-release /etc/issue /etc/issue.net; do
+    for f in /usr/lib/os-release /etc/issue /etc/issue.net /etc/motd; do
         if [ "$(dpkg-divert --listpackage "$f")" != fjord-release ]; then
             [ ! -e "$f" ] || cp -a "$f" "$f.debian"
             dpkg-divert --quiet --package fjord-release --add --no-rename \

@@ -89,7 +89,9 @@ def main():
         for k in a.rest:
             q.keys(k)
     elif a.action == "type":
-        special = {" ": "spc", "-": "minus", ".": "dot", "/": "slash"}
+        special = {" ": "spc", "-": "minus", ".": "dot", "/": "slash", ",": "comma", "=": "equal",
+                   ";": "semicolon", "*": "shift-8", "|": "shift-backslash", "_": "shift-minus",
+                   ":": "shift-semicolon", ">": "shift-dot", "&": "shift-7", "$": "shift-4"}
         for c in a.rest[0]:
             q.keys(special.get(c, f"shift-{c.lower()}" if c.isupper() else c))
     elif a.action == "click":

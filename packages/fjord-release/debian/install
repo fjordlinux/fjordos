@@ -1,3 +1,4 @@
 os-release usr/lib
 issue usr/share/fjord-release
 issue.net usr/share/fjord-release
+motd usr/share/fjord-release
