@@ -2,7 +2,7 @@ Source: fjord-installer
 Section: utils
 Priority: optional
 Maintainer: FjordOS <packages@fjord.systems>
-Build-Depends: debhelper-compat (= 13)
+Build-Depends: debhelper-compat (= 13), librsvg2-bin
 Standards-Version: 4.7.2
 Homepage: https://fjord.systems
 

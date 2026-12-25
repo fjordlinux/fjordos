@@ -1,3 +1,8 @@
 #!/usr/bin/make -f
 %:
 	dh $@
+
+# A PNG, because Qt, and so Calamares, ignores the clip path in the SVG.
+execute_after_dh_install:
+	rsvg-convert -h 512 fjord-installer.svg \
+		-o debian/fjord-installer/etc/calamares/branding/fjord/logo.png

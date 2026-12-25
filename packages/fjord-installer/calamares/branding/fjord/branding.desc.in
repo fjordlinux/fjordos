@@ -19,9 +19,9 @@ strings:
     productUrl:          "@DISTRO_URL@"
 
 images:
-    productLogo:    "logo.svg"
-    productIcon:    "logo.svg"
-    productWelcome: "logo.svg"
+    productLogo:    "logo.png"
+    productIcon:    "logo.png"
+    productWelcome: "logo.png"
 
 style:
     SidebarBackground:        "#1b3a4b"
