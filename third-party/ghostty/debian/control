@@ -1,0 +1,33 @@
+Source: ghostty
+Section: x11
+Priority: optional
+Maintainer: FjordOS <packages@fjord.systems>
+Build-Depends: debhelper-compat (= 13),
+ blueprint-compiler,
+ gettext,
+ libadwaita-1-dev,
+ libbz2-dev,
+ libfontconfig-dev,
+ libfreetype-dev,
+ libgtk-4-dev,
+ libgtk4-layer-shell-dev,
+ libharfbuzz-dev,
+ libonig-dev,
+ libpng-dev,
+ libxml2-utils,
+ pandoc,
+ pkgconf,
+ zlib1g-dev
+Standards-Version: 4.7.2
+Homepage: https://ghostty.org
+
+Package: ghostty
+Architecture: amd64
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Recommends: python3-nautilus
+Provides: x-terminal-emulator
+Description: fast, native terminal emulator
+ Ghostty is a terminal emulator that uses GTK and the graphics card.
+ .
+ This is upstream's release, built for FjordOS. It also reads defaults from
+ /etc/xdg/ghostty/config.ghostty, before the user's own settings.

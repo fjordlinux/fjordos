@@ -1,0 +1,14 @@
+--- a/src/config/Config.zig	2026-12-25 17:25:11.935151570 +0100
++++ b/src/config/Config.zig	2026-12-25 17:25:11.991151015 +0100
+@@ -4243,6 +4243,11 @@
+ /// The legacy `config` file (without extension) is first loaded,
+ /// then `config.ghostty`.
+ pub fn loadDefaultFiles(self: *Config, alloc: Allocator) !void {
++    // The distribution's defaults, which the user's own files override.
++    if (comptime builtin.target.os.tag == .linux) {
++        _ = self.loadOptionalFile(alloc, "/etc/xdg/ghostty/config.ghostty");
++    }
++
+     // Load XDG first
+     const legacy_xdg_path = try file_load.legacyDefaultXdgPath(alloc);
+     defer alloc.free(legacy_xdg_path);

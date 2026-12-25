@@ -4,3 +4,4 @@
 
 execute_after_dh_install:
 	install -D -m 0644 grub-fjord.cfg debian/fjord-desktop/etc/default/grub.d/fjord.cfg
+	install -D -m 0644 ghostty.conf debian/fjord-desktop/etc/xdg/ghostty/config.ghostty

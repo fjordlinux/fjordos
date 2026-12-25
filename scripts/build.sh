@@ -1,6 +1,6 @@
 #!/bin/bash
 # Build the fjord-* packages and the ISO. Runs on the Debian build machine.
-# Usage: build.sh [packages|iso|resume|all]
+# Usage: build.sh [packages|ghostty|iso|resume|all]
 set -euo pipefail
 
 src=$(cd "$(dirname "$0")/.." && pwd)
@@ -40,7 +40,7 @@ build_packages() {
     ls "$work"/packages/*.deb
 }
 
-# Download the packages in third-party.list, or take them from the last time.
+# Download the packages in packages.list, or take them from the last time.
 fetch_third_party() {
     local sum url file
     mkdir -p "$work/third-party"
@@ -51,7 +51,20 @@ fetch_third_party() {
         echo "$sum  $file" | sha256sum -c
         # live-build only takes files named PACKAGE_VERSION_ARCH.deb.
         cp "$file" "$1/$(dpkg-deb -W --showformat='${Package}_${Version}_${Architecture}.deb' "$file")"
-    done < "$src/image/third-party.list"
+    done < "$src/third-party/packages.list"
+}
+
+# Build Ghostty, or take the last build if its recipe hasn't changed since.
+build_ghostty() {
+    local sum
+    sum=$(cd "$src/third-party/ghostty" && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum)
+    if ! ls "$work"/ghostty/ghostty_*.deb >/dev/null 2>&1 ||
+            [ "$(cat "$work/ghostty/recipe" 2>/dev/null)" != "$sum" ]; then
+        rm -f "$work/ghostty/recipe"
+        "$src/third-party/ghostty/build.sh" "$work/ghostty"
+        echo "$sum" > "$work/ghostty/recipe"
+    fi
+    cp "$work"/ghostty/ghostty_*.deb "$1/"
 }
 
 build_iso() {
@@ -64,6 +77,7 @@ build_iso() {
     mkdir -p config/packages.chroot
     cp "$work"/packages/*.deb config/packages.chroot/
     fetch_third_party config/packages.chroot
+    build_ghostty config/packages.chroot
     lb config
     run_build
 }
@@ -87,8 +101,9 @@ run_build() {
 
 case $what in
     packages) build_packages ;;
+    ghostty) build_ghostty "$work" ;;
     iso) build_iso ;;
     resume) resume_iso ;;
     all) build_packages; build_iso ;;
-    *) echo "Usage: $0 [packages|iso|resume|all]" >&2; exit 2 ;;
+    *) echo "Usage: $0 [packages|ghostty|iso|resume|all]" >&2; exit 2 ;;
 esac

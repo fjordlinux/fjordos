@@ -1,0 +1,25 @@
+#!/usr/bin/make -f
+# Needs zig on the PATH and GHOSTTY_ZIG_PACKAGES, see ../build.sh.
+%:
+	dh $@
+
+override_dh_auto_configure:
+override_dh_auto_build:
+override_dh_auto_test:
+
+# Debian has no simdutf, and glslang and spirv-cross are only needed inside.
+override_dh_auto_install:
+	DESTDIR=$(CURDIR)/debian/ghostty zig build \
+	  --prefix /usr \
+	  --system "$(GHOSTTY_ZIG_PACKAGES)" \
+	  -fno-sys=simdutf -fno-sys=glslang -fno-sys=spirv-cross \
+	  -Dversion-string=$(shell dpkg-parsechangelog -S Version | sed 's/-.*//') \
+	  -Doptimize=ReleaseFast -Dcpu=baseline -j$(or $(ZIG_JOBS),4)
+	# The library for other programs, and KDE's file manager menu
+	cd debian/ghostty/usr && rm -rf include lib/libghostty-vt* share/pkgconfig share/kio
+	find debian/ghostty -type d -empty -delete
+
+override_dh_strip:
+	dh_strip --no-automatic-dbgsym
+
+override_dh_dwz:

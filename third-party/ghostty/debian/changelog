@@ -1,0 +1,7 @@
+ghostty (1.4.0-1fjord1) unstable; urgency=medium
+
+  * Package Ghostty for FjordOS.
+  * older-harfbuzz.patch: build with Debian 13's HarfBuzz.
+  * system-wide-config.patch: read /etc/xdg/ghostty/config.ghostty first.
+
+ -- FjordOS <packages@fjord.systems>  Fri, 25 Dec 2026 17:30:00 +0100

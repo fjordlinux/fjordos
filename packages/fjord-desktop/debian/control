@@ -86,15 +86,15 @@ Recommends:
  showtime,
  simple-scan,
  vlc,
-# Not from Debian, see image/third-party.list
+# Not from Debian, see third-party/packages.list
  deckcraft,
  gridcraft,
  mailcraft,
  pdfcraft,
  wordcraft,
-# Stand-in until Ghostty is packaged
- ptyxis
-# So that nothing pulls in a second terminal. Ghostty's package takes this over.
+# Built by us, see third-party/ghostty
+ ghostty
+# Ghostty provides this too, but apt may pick another terminal before it gets there.
 Provides: x-terminal-emulator
 Description: FjordOS desktop
  Pulls in the FjordOS desktop, its default apps and settings.

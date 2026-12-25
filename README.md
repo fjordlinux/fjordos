@@ -9,6 +9,9 @@ A Debian-based desktop system. First release: Fjord27 "Lysefjord".
   - `fjord-look`: the look and feel: colors, fonts, wallpaper, shortcuts, light/dark, top bar, lock and login screen
   - `fjord-branding`: logos and the boot splash, in place of Debian's `desktop-base`
   - `fjord-installer`: the graphical installer's configuration (live ISO only)
+- `third-party/`: apps that Debian doesn't have
+  - `packages.list`: shipped exactly as their makers built them
+  - `ghostty/`: Ghostty's release, built by us
 - `image/`: the live-build configuration for the ISO
 - `scripts/`: build tooling
 
@@ -21,6 +24,9 @@ On the Debian build machine (needs `live-build`, `debhelper`, `build-essential`,
 
     scripts/build.sh            # packages and ISO, into ~/fjord-build
     scripts/build.sh packages   # packages only
+    scripts/build.sh ghostty    # Ghostty only; its last build is reused until third-party/ghostty changes
+
+Ghostty's build also needs what `third-party/ghostty/debian/control` lists.
 
 From another computer, sync the source over and build there:
 
