@@ -23,3 +23,7 @@ Suites: @DEBIAN_CODENAME@-security
 Components: @DEBIAN_AREAS@
 Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
 EOF
+
+# Calamares gives up on unmounting after 10 seconds, which a slow disk can
+# need just to write out what is still in memory. Do that here, without hurry.
+sync

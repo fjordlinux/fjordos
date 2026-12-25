@@ -19,6 +19,10 @@ override_dh_auto_install:
 	cd debian/ghostty/usr && rm -rf include lib/libghostty-vt* share/pkgconfig share/kio
 	find debian/ghostty -type d -empty -delete
 
+# Started when needed, not in the background from every login on
+override_dh_installsystemduser:
+	dh_installsystemduser --no-enable
+
 override_dh_strip:
 	dh_strip --no-automatic-dbgsym
 
