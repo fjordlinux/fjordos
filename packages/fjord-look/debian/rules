@@ -7,8 +7,8 @@ ext = build/look@fjord.systems
 override_dh_auto_build:
 	mkdir -p $(ext) build/dconf.d
 	cp extension/metadata.json extension/*.js $(ext)/
-	cat extension/common.css.in extension/light.css.in > $(ext)/stylesheet-light.css
-	cat extension/common.css.in extension/dark.css.in > $(ext)/stylesheet-dark.css
+	cat extension/common.part.css extension/light.part.css > $(ext)/stylesheet-light.css
+	cat extension/common.part.css extension/dark.part.css > $(ext)/stylesheet-dark.css
 	cp data/dconf-defaults.ini build/dconf.d/fjord
 	dconf compile build/dconf-defaults build/dconf.d
 
