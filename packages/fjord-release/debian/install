@@ -1,3 +1,3 @@
 os-release usr/lib
-issue etc
-issue.net etc
+issue usr/share/fjord-release
+issue.net usr/share/fjord-release

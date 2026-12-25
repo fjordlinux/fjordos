@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+    # Not shipped in /etc directly: base-files has them as conffiles, and dpkg
+    # would ask about them.
+    for f in issue issue.net; do
+        ln -sfn "/usr/share/fjord-release/$f" "/etc/$f"
+    done
+fi
+#DEBHELPER#

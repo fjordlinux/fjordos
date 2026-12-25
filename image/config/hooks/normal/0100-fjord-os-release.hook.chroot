@@ -1,0 +1,12 @@
+#!/bin/sh
+# live-build replaces /etc/os-release with its own copy of Debian's. Put the
+# usual symlink back, so that fjord-release (and its updates) decide.
+set -e
+rm -f /etc/os-release /etc/os-release.debootstrap
+if dpkg-divert --list /etc/os-release | grep -q .; then
+    dpkg-divert --quiet --local --remove --no-rename \
+        --divert /etc/os-release.debootstrap /etc/os-release
+fi
+ln -s ../usr/lib/os-release /etc/os-release
+. /etc/os-release
+[ "$ID" = fjordos ]
