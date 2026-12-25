@@ -33,6 +33,15 @@
   background-gradient-end: rgba(255, 255, 255, 0.15);
 }
 
+/* In light mode, Blur my Shell makes the overview light, too */
+.blurred-overview.overview-components-light #panel:overview .panel-button,
+.blurred-overview.overview-components-light #panel:overview .panel-button.clock-display .clock {
+  color: #0c2030;
+}
+.blurred-overview.overview-components-light #panel:overview #panelActivities .workspace-dot {
+  background-color: #0c2030;
+}
+
 /* Lock screen. Scripts that Schibsted Grotesk lacks fall back to Inter. */
 .unlock-dialog-clock {
   color: #ffffff;

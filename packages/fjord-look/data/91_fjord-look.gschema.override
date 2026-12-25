@@ -5,8 +5,8 @@ color-scheme='prefer-light'
 font-name='Inter 11'
 document-font-name='Inter 11'
 monospace-font-name='JetBrains Mono 10.5'
-# To ship an icon set, install it and change this one line.
-icon-theme='Adwaita'
+# To ship another icon set, install it and change this one line.
+icon-theme='Papirus'
 
 [org.gnome.desktop.wm.preferences]
 button-layout='close,minimize,maximize:'
@@ -33,4 +33,28 @@ control-center=['<Super>i']
 show-screenshot-ui=['Print', '<Super><Shift>s']
 
 [org.gnome.shell]
-enabled-extensions=['arcmenu@arcmenu.com', 'look@fjord.systems']
+enabled-extensions=['arcmenu@arcmenu.com', 'blur-my-shell@aunetx', 'look@fjord.systems']
+
+# Blur behind menus, notifications, dialogs, the overview and the terminal, in
+# the blues of the wallpaper. Blur my Shell picks these presets by their names,
+# so all five have to exist. The top bar and lock screen are Fjord Look's.
+[org.gnome.shell.extensions.blur-my-shell]
+# The format of these settings, or else it tries to convert them from an old one
+settings-version=15
+pipelines={'pipeline_default': {'name': <'Default'>, 'effects': <[<{'type': <'dual_kawase_blur'>, 'id': <'pipeline_default_blur'>, 'params': <{'unscaled_radius': <70>, 'brightness': <0.6>}>}>, <{'type': <'color'>, 'id': <'pipeline_default_tint'>, 'params': <{'color': <(0.05, 0.11, 0.18, 0.62)>, 'blend_mode': <0>}>}>]>}, 'pipeline_default_light': {'name': <'Default (Light mode)'>, 'effects': <[<{'type': <'dual_kawase_blur'>, 'id': <'pipeline_default_light_blur'>, 'params': <{'unscaled_radius': <70>, 'brightness': <1.0>}>}>, <{'type': <'color'>, 'id': <'pipeline_default_light_tint'>, 'params': <{'color': <(0.93, 0.97, 0.99, 0.62)>, 'blend_mode': <0>}>}>]>}, 'pipeline_dock': {'name': <'Dock'>, 'effects': <[<{'type': <'dual_kawase_blur'>, 'id': <'pipeline_dock_blur'>, 'params': <{'unscaled_radius': <70>, 'brightness': <0.6>}>}>, <{'type': <'color'>, 'id': <'pipeline_dock_tint'>, 'params': <{'color': <(0.05, 0.11, 0.18, 0.62)>, 'blend_mode': <0>}>}>]>}, 'pipeline_dock_light': {'name': <'Dock (Light mode)'>, 'effects': <[<{'type': <'dual_kawase_blur'>, 'id': <'pipeline_dock_light_blur'>, 'params': <{'unscaled_radius': <70>, 'brightness': <1.0>}>}>, <{'type': <'color'>, 'id': <'pipeline_dock_light_tint'>, 'params': <{'color': <(0.93, 0.97, 0.99, 0.62)>, 'blend_mode': <0>}>}>]>}, 'pipeline_backdrop': {'name': <'Backdrop'>, 'effects': <[<{'type': <'dual_kawase_blur'>, 'id': <'pipeline_backdrop_blur'>, 'params': <{'unscaled_radius': <70>, 'brightness': <1.0>}>}>]>}}
+
+[org.gnome.shell.extensions.blur-my-shell.panel]
+blur=false
+
+[org.gnome.shell.extensions.blur-my-shell.lockscreen]
+blur=false
+
+[org.gnome.shell.extensions.blur-my-shell.applications]
+blur=true
+whitelist=['com.mitchellh.ghostty']
+# The terminal is see-through by itself, its text stays solid
+opacity=255
+dynamic-opacity=false
+pipeline-light='pipeline_backdrop'
+pipeline-dark='pipeline_backdrop'
+blur-menus=true
