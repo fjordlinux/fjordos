@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
+<wallpapers>
+  <wallpaper deleted="false">
+    <name>Lysefjord</name>
+    <filename>/usr/share/backgrounds/fjord/lysefjord.xml</filename>
+    <filename-dark>/usr/share/backgrounds/fjord/lysefjord.xml</filename-dark>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#1b3a52</pcolor>
+    <scolor>#1b3a52</scolor>
+  </wallpaper>
+</wallpapers>

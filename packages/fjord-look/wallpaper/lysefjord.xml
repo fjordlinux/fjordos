@@ -1,0 +1,16 @@
+<background>
+  <!-- Fixed times. The Fjord Look extension follows the real sunrise and
+       sunset instead; this file is what other tools see. -->
+  <starttime>
+    <year>2026</year><month>1</month><day>1</day>
+    <hour>6</hour><minute>0</minute><second>0</second>
+  </starttime>
+  <transition type="overlay"><duration>3600.0</duration><from>/usr/share/backgrounds/fjord/night.jpg</from><to>/usr/share/backgrounds/fjord/morning.jpg</to></transition>
+  <static><duration>7200.0</duration><file>/usr/share/backgrounds/fjord/morning.jpg</file></static>
+  <transition type="overlay"><duration>3600.0</duration><from>/usr/share/backgrounds/fjord/morning.jpg</from><to>/usr/share/backgrounds/fjord/day.jpg</to></transition>
+  <static><duration>21600.0</duration><file>/usr/share/backgrounds/fjord/day.jpg</file></static>
+  <transition type="overlay"><duration>3600.0</duration><from>/usr/share/backgrounds/fjord/day.jpg</from><to>/usr/share/backgrounds/fjord/evening.jpg</to></transition>
+  <static><duration>3600.0</duration><file>/usr/share/backgrounds/fjord/evening.jpg</file></static>
+  <transition type="overlay"><duration>3600.0</duration><from>/usr/share/backgrounds/fjord/evening.jpg</from><to>/usr/share/backgrounds/fjord/night.jpg</to></transition>
+  <static><duration>39600.0</duration><file>/usr/share/backgrounds/fjord/night.jpg</file></static>
+</background>

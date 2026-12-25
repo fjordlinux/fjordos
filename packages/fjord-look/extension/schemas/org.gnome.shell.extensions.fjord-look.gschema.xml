@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.fjord-look" path="/org/gnome/shell/extensions/fjord-look/">
+    <key name="follow-sun" type="b">
+      <default>true</default>
+      <summary>Switch to light at sunrise and to dark at sunset</summary>
+    </key>
+    <key name="clear-panel" type="b">
+      <default>true</default>
+      <summary>Show the wallpaper through the top bar</summary>
+      <description>The bar turns solid while a window touches it.</description>
+    </key>
+    <key name="last-period" type="s">
+      <default>''</default>
+      <summary>The day or night that was last switched to</summary>
+      <description>Internal. Keeps a manual change of style until the next sunrise or sunset.</description>
+    </key>
+    <key name="last-wallpaper" type="s">
+      <default>''</default>
+      <summary>The wallpaper that was last set</summary>
+      <description>Internal. A different current wallpaper means that the user picked one, which is then left alone.</description>
+    </key>
+  </schema>
+</schemalist>

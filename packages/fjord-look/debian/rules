@@ -1,0 +1,19 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+ext = build/look@fjord.systems
+
+override_dh_auto_build:
+	mkdir -p $(ext) build/dconf.d
+	cp extension/metadata.json extension/*.js $(ext)/
+	cat extension/common.css.in extension/light.css.in > $(ext)/stylesheet-light.css
+	cat extension/common.css.in extension/dark.css.in > $(ext)/stylesheet-dark.css
+	cp data/dconf-defaults.ini build/dconf.d/fjord
+	dconf compile build/dconf-defaults build/dconf.d
+
+override_dh_auto_clean:
+	rm -rf build
+
+execute_after_dh_install:
+	install -D -m 0644 data/dconf-profile debian/fjord-look/usr/share/dconf/profile/user

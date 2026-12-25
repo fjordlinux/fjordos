@@ -1,0 +1,9 @@
+{
+  "uuid": "look@fjord.systems",
+  "name": "Fjord Look",
+  "description": "Light by day and dark by night, a wallpaper that follows the sun, a clear top bar and the Fjord lock screen.",
+  "shell-version": ["48"],
+  "session-modes": ["user", "unlock-dialog"],
+  "settings-schema": "org.gnome.shell.extensions.fjord-look",
+  "url": "https://fjord.systems"
+}

@@ -12,6 +12,7 @@ Depends: ${misc:Depends},
 # Fjord
  fjord-branding,
  fjord-release,
+ fjord-look,
 # GNOME itself. Not gnome-core: it requires apps that Fjord leaves out.
  adwaita-icon-theme,
  at-spi2-core,

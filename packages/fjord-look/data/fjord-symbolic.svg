@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="94 144 1054 1054">
+  <!-- The emblem in one color, for the top bar: the disc with the fjord left open -->
+  <defs><clipPath id="c"><circle cx="621" cy="671" r="527"/></clipPath></defs>
+  <path clip-path="url(#c)" fill="#2e3436" fill-rule="evenodd" d="M94 144H1148V1300H94ZM330 1300L250 1060C420 1000 480 960 480 890C480 830 420 800 470 730C520 680 600 660 640 600C660 680 700 760 780 850C870 940 960 960 1060 1010L1060 1300Z"/>
+</svg>

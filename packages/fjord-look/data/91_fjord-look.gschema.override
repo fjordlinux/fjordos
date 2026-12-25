@@ -1,0 +1,36 @@
+# The Fjord look. Users can change all of these.
+[org.gnome.desktop.interface]
+accent-color='teal'
+color-scheme='prefer-light'
+font-name='Inter 11'
+document-font-name='Inter 11'
+monospace-font-name='JetBrains Mono 10.5'
+# To ship an icon set, install it and change this one line.
+icon-theme='Adwaita'
+
+[org.gnome.desktop.wm.preferences]
+button-layout='close,minimize,maximize:'
+titlebar-font='Inter Bold 11'
+
+[org.gnome.desktop.background]
+picture-uri='file:///usr/share/backgrounds/fjord/lysefjord.xml'
+picture-uri-dark='file:///usr/share/backgrounds/fjord/lysefjord.xml'
+picture-options='zoom'
+primary-color='#1b3a52'
+
+[org.gnome.desktop.screensaver]
+picture-uri='file:///usr/share/backgrounds/fjord/evening.jpg'
+primary-color='#1b3a52'
+
+[org.gnome.desktop.wm.keybindings]
+show-desktop=['<Super>d']
+
+[org.gnome.settings-daemon.plugins.media-keys]
+home=['<Super>e']
+control-center=['<Super>i']
+
+[org.gnome.shell.keybindings]
+show-screenshot-ui=['Print', '<Super><Shift>s']
+
+[org.gnome.shell]
+enabled-extensions=['arcmenu@arcmenu.com', 'look@fjord.systems']

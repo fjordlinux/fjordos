@@ -1,0 +1,28 @@
+Source: fjord-look
+Section: gnome
+Priority: optional
+Maintainer: FjordOS <packages@fjord.systems>
+Build-Depends: debhelper-compat (= 13), dconf-cli, libglib2.0-bin
+Standards-Version: 4.7.2
+Homepage: https://fjord.systems
+
+Package: fjord-look
+Architecture: all
+Depends: ${misc:Depends},
+ adwaita-icon-theme,
+ dconf-gsettings-backend,
+ fonts-inter,
+ fonts-jetbrains-mono,
+ gir1.2-gdkpixbuf-2.0,
+ gir1.2-gnomedesktop-4.0,
+ gnome-shell (>= 48),
+ gnome-shell (<< 49~),
+ gnome-shell-extension-arc-menu,
+ tzdata
+Description: FjordOS look and feel
+ Default settings and artwork for the FjordOS desktop: accent color, fonts,
+ window buttons, keyboard shortcuts, wallpaper and the app list on Super.
+ .
+ Includes the Fjord Look extension for GNOME Shell, which switches between
+ light and dark at sunrise and sunset, moves the wallpaper along with the day,
+ and styles the top bar and the lock screen.

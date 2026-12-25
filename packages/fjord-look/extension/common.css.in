@@ -1,0 +1,54 @@
+/* Shared by both styles. debian/rules puts this into stylesheet-light.css
+   and stylesheet-dark.css, because GNOME Shell loads only one file. */
+
+/* Clear top bar. The two text colors are also in clearPanel.js. */
+#panel.fjord-clear {
+  background-color: transparent;
+}
+#panel.fjord-clear .panel-button,
+#panel.fjord-clear .panel-button.clock-display .clock {
+  color: #ffffff;
+}
+#panel.fjord-clear #panelActivities .workspace-dot {
+  background-color: #ffffff;
+}
+#panel.fjord-clear.fjord-dark-ink .panel-button,
+#panel.fjord-clear.fjord-dark-ink .panel-button.clock-display .clock {
+  color: #0c2030;
+}
+#panel.fjord-clear.fjord-dark-ink #panelActivities .workspace-dot {
+  background-color: #0c2030;
+}
+#panel.fjord-clear .panel-button.screen-recording-indicator,
+#panel.fjord-clear .panel-button.screen-sharing-indicator {
+  color: #ffffff;
+}
+#panel.fjord-clear.fjord-shade {
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(0, 0, 0, 0.45);
+  background-gradient-end: rgba(0, 0, 0, 0.15);
+}
+#panel.fjord-clear.fjord-shade.fjord-dark-ink {
+  background-gradient-start: rgba(255, 255, 255, 0.45);
+  background-gradient-end: rgba(255, 255, 255, 0.15);
+}
+
+/* Lock screen. Scripts that Schibsted Grotesk lacks fall back to Inter. */
+.unlock-dialog-clock {
+  color: #ffffff;
+  spacing: 0.4em;
+}
+.unlock-dialog-clock .unlock-dialog-clock-time {
+  font-family: "Schibsted Grotesk", "Inter", sans-serif;
+  font-size: 8.5em;
+  font-weight: 600;
+}
+.unlock-dialog-clock .unlock-dialog-clock-date {
+  font-family: "Schibsted Grotesk", "Inter", sans-serif;
+  font-weight: 500;
+}
+
+/* App list and other menus */
+.arcmenu-menu .popup-menu-content {
+  border-radius: 16px;
+}

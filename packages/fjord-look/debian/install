@@ -1,0 +1,9 @@
+build/look@fjord.systems usr/share/gnome-shell/extensions
+extension/schemas/*.xml usr/share/glib-2.0/schemas
+data/91_fjord-look.gschema.override usr/share/glib-2.0/schemas
+data/fjord-backgrounds.xml usr/share/gnome-background-properties
+data/fjord-symbolic.svg usr/share/fjord-look
+build/dconf-defaults usr/share/fjord-look
+wallpaper/*.jpg usr/share/backgrounds/fjord
+wallpaper/lysefjord.xml usr/share/backgrounds/fjord
+font/SchibstedGrotesk.ttf usr/share/fonts/truetype/schibsted-grotesk
