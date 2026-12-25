@@ -86,6 +86,12 @@ Recommends:
  showtime,
  simple-scan,
  vlc,
+# Not from Debian, see image/third-party.list
+ deckcraft,
+ gridcraft,
+ mailcraft,
+ pdfcraft,
+ wordcraft,
 # Stand-in until Ghostty is packaged
  ptyxis
 # So that nothing pulls in a second terminal. Ghostty's package takes this over.

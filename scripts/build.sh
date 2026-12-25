@@ -40,6 +40,20 @@ build_packages() {
     ls "$work"/packages/*.deb
 }
 
+# Download the packages in third-party.list, or take them from the last time.
+fetch_third_party() {
+    local sum url file
+    mkdir -p "$work/third-party"
+    while read -r sum url; do
+        case $sum in ''|'#'*) continue ;; esac
+        file=$work/third-party/$(basename "$url")
+        [ -f "$file" ] || curl -sSfL -o "$file" "$url"
+        echo "$sum  $file" | sha256sum -c
+        # live-build only takes files named PACKAGE_VERSION_ARCH.deb.
+        cp "$file" "$1/$(dpkg-deb -W --showformat='${Package}_${Version}_${Architecture}.deb' "$file")"
+    done < "$src/image/third-party.list"
+}
+
 build_iso() {
     mkdir -p "$work/image"
     cd "$work/image"
@@ -49,6 +63,7 @@ build_iso() {
     cp -r "$src/image/." .
     mkdir -p config/packages.chroot
     cp "$work"/packages/*.deb config/packages.chroot/
+    fetch_third_party config/packages.chroot
     lb config
     run_build
 }

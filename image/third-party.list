@@ -1,0 +1,7 @@
+# Packages that Debian doesn't have, shipped as their makers built them.
+# Each: SHA-256, URL. The signatures were checked when a version was added.
+ca0923d20b50fe2d56a7ac2b663d11375200068e4d8e58816267c4759defa19b https://github.com/storytold/wordcraft/releases/download/v0.22.0/wordcraft-0.22.0-linux-x86_64.deb
+d1ef4643993a770c53bb9b884550dd991c79ba7e8f41174750b8769c6c062958 https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-0.20.0-linux-x86_64.deb
+523211d540a89bf9e9750ed08dfe5b00a35a7c33e8b0fba3175d542601be58b7 https://github.com/storytold/deckcraft/releases/download/v0.20.0/deckcraft-0.20.0-linux-x86_64.deb
+a3bb94c645d0fa77fc948dacf21199bdd3fd9812f0d506268a97507635e344f8 https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-linux-x86_64.deb
+bc566c0905871feddbc8b794ef862687139f0d38330be1bc14cb013436ce227e https://github.com/ZIDAN44/mailcraft/releases/download/v0.46.0/mailcraft-0.46.0-linux-x86_64.deb

@@ -1,1 +1,2 @@
 90_fjord-desktop.gschema.override usr/share/glib-2.0/schemas
+gnome-mimeapps.list etc/xdg
