@@ -1,0 +1,13 @@
+#!/bin/sh
+# Set up Flathub and preinstall the default apps that come from there.
+# GNOME Software keeps them updated afterwards.
+set -e
+flatpak remote-add --system --if-not-exists flathub \
+    https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak install --system --noninteractive flathub \
+    app.zen_browser.zen \
+    com.toolstack.Folio \
+    io.github.alainm23.planify \
+    be.alexandervanhee.gradia \
+    net.nokyan.Resources
+flatpak list --system --columns=application,version,branch,size

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Placeholder mark until the real FjordOS icon is ready. -->
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="#1f4e66"/>
+  <path d="M20 92 46 40l18 30 14-22 30 44z" fill="#e8f1f5"/>
+  <path d="M20 92h88v6H20z" fill="#7fb4c9"/>
+</svg>

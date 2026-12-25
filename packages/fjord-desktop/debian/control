@@ -8,10 +8,85 @@ Homepage: https://fjord.systems
 
 Package: fjord-desktop
 Architecture: all
-Depends: ${misc:Depends}, fjord-release, gnome-core, network-manager, plymouth, plymouth-themes
-Recommends: firefox-esr, fwupd, power-profiles-daemon
+Depends: ${misc:Depends},
+# Fjord
+ fjord-branding,
+ fjord-release,
+# GNOME itself. Not gnome-core: it requires apps that Fjord leaves out.
+ adwaita-icon-theme,
+ at-spi2-core,
+ dconf-cli,
+ evolution-data-server,
+ fonts-cantarell,
+ gdm3,
+ glib-networking,
+ gnome-bluetooth-sendto,
+ gnome-control-center,
+ gnome-keyring,
+ gnome-session,
+ gnome-settings-daemon,
+ gnome-shell,
+ gsettings-desktop-schemas,
+ gstreamer1.0-packagekit,
+ gstreamer1.0-plugins-base,
+ gstreamer1.0-plugins-good,
+ gvfs-backends,
+ gvfs-fuse,
+ libglib2.0-bin,
+ libpam-gnome-keyring,
+ network-manager,
+ pipewire-audio,
+ plymouth,
+ plymouth-themes,
+ tecla,
+ xdg-desktop-portal-gnome,
+ xdg-user-dirs-gtk,
+ zenity
+Recommends:
+# System services and hardware
+ avahi-daemon,
+ cups,
+ fonts-noto-color-emoji,
+ fonts-noto-core,
+ fwupd,
+ gnome-backgrounds,
+ gnome-remote-desktop,
+ gstreamer1.0-libav,
+ libnss-mdns,
+ locales-all,
+ orca,
+ power-profiles-daemon,
+ system-config-printer-common,
+ system-config-printer-udev,
+# Apps chosen for Fjord27. Those from Flathub are in
+# image/config/hooks/normal/0600-fjord-flatpaks.hook.chroot.
+ amberol,
+ baobab,
+ chromium,
+ deja-dup,
+ flatpak,
+ gnome-calculator,
+ gnome-calendar,
+ gnome-characters,
+ gnome-clocks,
+ gnome-contacts,
+ gnome-disk-utility,
+ gnome-font-viewer,
+ gnome-maps,
+ gnome-snapshot,
+ gnome-software,
+ gnome-software-plugin-flatpak,
+ gnome-sushi,
+ gnome-text-editor,
+ gnome-weather,
+ loupe,
+ nautilus,
+ showtime,
+ simple-scan,
+ vlc,
+# Stand-in until Ghostty is packaged
+ ptyxis
 Description: FjordOS desktop
  Pulls in the FjordOS desktop, its default apps and settings.
  .
- This is stock GNOME for now. Default apps go in Depends/Recommends here, and
- default settings in 90_fjord-desktop.gschema.override.
+ Apps are recommended rather than required, so that each can be removed.

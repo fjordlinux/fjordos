@@ -1,6 +1,6 @@
 # Live session only: this package is not present on installed systems.
 [org.gnome.shell]
-favorite-apps=['fjord-installer.desktop', 'firefox-esr.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Software.desktop']
+favorite-apps=['fjord-installer.desktop', 'app.zen_browser.zen.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Software.desktop']
 
 [org.gnome.desktop.lockdown]
 disable-lock-screen=true

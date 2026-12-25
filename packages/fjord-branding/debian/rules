@@ -1,0 +1,16 @@
+#!/usr/bin/make -f
+# The names and sizes are the ones GDM and other Debian packages look for.
+logos = debian/fjord-branding/usr/share/images/vendor-logos
+
+%:
+	dh $@
+
+execute_after_dh_install:
+	mkdir -p $(logos)
+	cp logo.svg logo-text.svg $(logos)/
+	cp logo-text.svg $(logos)/logo-text-version.svg
+	for h in 64 128 256; do \
+		rsvg-convert -h $$h logo.svg -o $(logos)/logo-$$h.png && \
+		rsvg-convert -h $$h logo-text.svg -o $(logos)/logo-text-$$h.png && \
+		cp $(logos)/logo-text-$$h.png $(logos)/logo-text-version-$$h.png || exit 1; \
+	done
