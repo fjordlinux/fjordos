@@ -34,6 +34,20 @@ From another computer, sync the source over and build there:
 
     scripts/remote-build.sh fjord@BUILD-MACHINE
 
+## Trying changes without an ISO
+
+An installed FjordOS runs in a VM on the build machine. This builds the
+packages, installs the ones that changed there and restarts its desktop, in
+under a minute:
+
+    scripts/try.sh
+    scripts/try.sh shot FILE.png   # a screenshot
+    scripts/try.sh ssh             # a shell in it
+    scripts/try.sh reset           # back to the fresh installation
+
+The notes at the top of the script say what the VM needs. Changes to the
+installer, the live system or the disk password screen still need an ISO.
+
 ## License
 
 FjordOS's own code, settings and artwork are under the GNU General Public
